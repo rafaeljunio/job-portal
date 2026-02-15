@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres:
+    container_name: job-portal
+    image: postgres
+    ports:
+      - 5479:5432
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: job_portal
+      PGDATA: /data/postgres
+    volumes:
+      - ./data/pg:/data/postgres
+
+volumes:
+  postgresql-data:
+    driver: local
